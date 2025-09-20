@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demon Slayer | Tanjiro Kamado</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Quicksand:wght@700&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #0c1445 0%, #1a237e 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .hero-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        h1 {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #4fc3f7, #2962ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px rgba(41, 98, 255, 0.5);
+        }
+        
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #e3f2fd;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 14px 35px;
+            background: linear-gradient(45deg, #2962ff, #4fc3f7);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(41, 98, 255, 0.4);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(41, 98, 255, 0.6);
+        }
+        
+        .illustration {
+            position: relative;
+            height: 100%;
+            min-height: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        /* Tanjiro SVG Styling */
+        .tanjiro-svg {
+            width: 100%;
+            height: auto;
+            max-width: 400px;
+            filter: drop-shadow(0 0 10px rgba(79, 195, 247, 0.5));
+            z-index: 3;
+        }
+        
+        /* Water Breathing Effect */
+        .water {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(79, 195, 247, 0.2);
+            z-index: 1;
+            animation: water-pulse 4s infinite ease-in-out;
+        }
+        
+        .water-2 {
+            width: 350px;
+            height: 350px;
+            animation-delay: 0.5s;
+        }
+        
+        .water-3 {
+            width: 400px;
+            height: 400px;
+            animation-delay: 1s;
+        }
+        
+        .water-droplet {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: rgba(79, 195, 247, 0.7);
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(-45deg);
+            animation: float 5s infinite ease-in-out;
+        }
+        
+        /* Sword Glow Effect */
+        .sword-glow {
+            position: absolute;
+            width: 200px;
+            height: 20px;
+            background: rgba(79, 195, 247, 0.5);
+            border-radius: 10px;
+            filter: blur(10px);
+            z-index: 2;
+            animation: sword-glow 2s infinite alternate;
+            transform-origin: center left;
+            transform: rotate(-15deg) translate(200px, 220px);
+        }
+        
+        /* Animations */
+        @keyframes water-pulse {
+            0% {
+                transform: scale(0.8);
+                opacity: 0.5;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.3;
+            }
+            100% {
+                transform: scale(0.8);
+                opacity: 0.5;
+            }
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(-45deg) scale(0.8);
+                opacity: 0;
+            }
+            50% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100px) rotate(-45deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes sword-glow {
+            0% {
+                opacity: 0.3;
+                width: 180px;
+            }
+            100% {
+                opacity: 0.7;
+                width: 220px;
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .hero-section {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .illustration {
+                min-height: 400px;
+                order: -1;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            p {
+                font-size: 1rem;
+            }
+        }
+        
+        @media (max-width: 500px) {
+            .tanjiro-svg {
+                transform: scale(0.8);
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero-section">
+            <div class="content">
+                <h1>Water Breathing Technique</h1>
+                <p>Tanjiro Kamado mastered the Water Breathing technique to become a Demon Slayer and save his sister. With his black Nichirin Blade and unwavering determination, he fights to protect humanity from demons.</p>
+                <p>Join Tanjiro on his journey to become a Hashira and find a cure for Nezuko.</p>
+                <a href="#" class="btn">Begin Training</a>
+            </div>
+            <div class="illustration">
+                <!-- Water Breathing Effect -->
+                <div class="water"></div>
+                <div class="water water-2"></div>
+                <div class="water water-3"></div>
+                
+                <!-- Water Droplets -->
+                <div class="water-droplet" style="top: 100px; left: 150px; animation-delay: 0s;"></div>
+                <div class="water-droplet" style="top: 200px; left: 100px; animation-delay: 1s;"></div>
+                <div class="water-droplet" style="top: 300px; left: 200px; animation-delay: 2s;"></div>
+                <div class="water-droplet" style="top: 150px; left: 250px; animation-delay: 3s;"></div>
+                
+                <!-- Sword Glow -->
+                <div class="sword-glow"></div>
+                
+                <!-- Tanjiro SVG -->
+                <svg class="tanjiro-svg" viewBox="0 0 500 600" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Sword -->
+                    <path d="M320,380 L450,250 L460,260 L330,390 Z" fill="#bdbdbd" />
+                    <path d="M310,390 L320,380 L330,390 L320,400 Z" fill="#c62828" />
+                    
+                    <!-- Body -->
+                    <path d="M250,500 C230,450 220,400 230,350 C240,300 270,280 280,250 C290,220 280,200 250,190 C220,180 200,190 190,220 C180,250 190,280 200,300 C210,320 240,330 250,350 C260,370 260,400 250,450 C240,500 250,520 250,520 L250,500 Z" fill="#1a237e" />
+                    
+                    <!-- Haori -->
+                    <path d="M250,190 C230,180 200,190 180,210 C160,230 150,260 150,300 C150,340 160,380 180,420 C200,460 230,490 250,500 C270,490 300,460 320,420 C340,380 350,340 350,300 C350,260 340,230 320,210 C300,190 270,180 250,190 Z" fill="#c62828" />
+                    <path d="M250,190 L250,500" stroke="#000" stroke-width="2" fill="none" />
+                    
+                    <!-- Head -->
+                    <ellipse cx="250" cy="180" rx="70" ry="80" fill="#f5d7b4" />
+                    
+                    <!-- Hair -->
+                    <path d="M180,180 C160,150 160,120 180,100 C200,80 230,70 250,70 C270,70 300,80 320,100 C340,120 340,150 320,180" fill="#1a237e" />
+                    <path d="M180,180 L180,130 C170,140 165,150 165,160 C165,170 170,180 180,180" fill="#000" />
+                    <path d="M320,180 L320,130 C330,140 335,150 335,160 C335,170 330,180 320,180" fill="#000" />
+                    
+                    <!-- Scar -->
+                    <path d="M230,170 L250,180 L230,190 Z" fill="#e53935" />
+                    
+                    <!-- Eyes -->
+                    <ellipse cx="220" cy="170" rx="10" ry="8" fill="#1a237e" />
+                    <ellipse cx="280" cy="170" rx="10" ry="8" fill="#1a237e" />
+                    
+                    <!-- Mouth -->
+                    <path d="M240,200 Q250,210 260,200" stroke="#e91e63" stroke-width="3" fill="none" />
+                    
+                    <!-- Ear -->
+                    <ellipse cx="185" cy="190" rx="10" ry="15" fill="#f5d7b4" />
+                    <ellipse cx="315" cy="190" rx="10" ry="15" fill="#f5d7b4" />
+                </svg>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
